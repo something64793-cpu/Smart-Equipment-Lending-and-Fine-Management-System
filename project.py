@@ -254,7 +254,7 @@ def equipment_condition():
 
 
 def return_equipment():
-    issue_id = input("Enter Issue ID: ")
+    issue_id = input("Enter Issue ID: ").strip()
 
     f = open("issues.csv", "r")
     r = csv.reader(f)
@@ -294,7 +294,14 @@ def return_equipment():
             print("Fine: Rs.", fine)
 
     if found == False:
-        print("Invalid Issue ID or already returned.")
+        # check if the id is there but status is not Issued
+        exists = False
+        for row in records[1:]:
+            if row[0] == issue_id:
+                exists = True
+                print("This issue is already marked as", row[8], "so it cannot be returned.")
+        if exists == False:
+            print("Issue ID not found. Check issues.csv for the correct ID.")
         return
 
     f = open("issues.csv", "w", newline="")
@@ -386,3 +393,10 @@ while True:
 
     except ValueError:
         print("Please enter a valid number.")
+
+
+
+
+
+
+
