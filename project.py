@@ -13,7 +13,7 @@ fine_rates = {
     "lawn tennis racquet": 400,
     "lawn tennis ball": 60,
     "table tennis racquet": 350,
-    "table tennis ball": 50ss
+    "table tennis ball": 50
 }
 
 
