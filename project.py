@@ -1,7 +1,7 @@
 import csv
 from datetime import date, timedelta
 
-# fine for each item
+
 fine_rates = {
     "football": 150,
     "basketball": 100,
@@ -18,7 +18,6 @@ fine_rates = {
 
 
 def create_files():
-    # make the files if they are not there
     try:
         f = open("equipment.csv", "r")
         f.close()
@@ -53,7 +52,7 @@ def read_equipment():
     r = csv.reader(f)
     data = list(r)
     f.close()
-    return data[1:]   # remove heading
+    return data[1:]   
 
 
 def save_equipment(data):
@@ -93,7 +92,7 @@ def add_equipment():
             print("Enter a valid number.")
             continue
 
-        # if item is already there just increase the number
+        
         if update_stock(item, number) == True:
             print("Equipment added successfully!")
         else:
@@ -153,16 +152,16 @@ def issue_equipment():
         return
 
     issue_date = date.today()
-    due_date = issue_date + timedelta(days=5)   # 5 days to return
+    due_date = issue_date + timedelta(days=5)   
 
-    # count the old records to make new issue id
+    
     f = open("issues.csv", "r")
     r = csv.reader(f)
     old = list(r)
     f.close()
 
-    today = str(date.today())       # 2026-11-28
-    today = today.replace("-", "")  # 20261128
+    today = str(date.today())       
+    today = today.replace("-", "")  
     issue_id = today + str(len(old))
 
     f = open("issues.csv", "a", newline="")
@@ -193,14 +192,14 @@ def damaged_equipment():
         print("Equipment not found or not enough stock.")
         return
 
-    # if item is not in fine list then fine is 100
+    
     if item in fine_rates:
         rate = fine_rates[item]
     else:
         rate = 100
     fine = rate * quantity
 
-    # make condition damaged
+    
     data = read_equipment()
     for row in data:
         if row[0] == item:
@@ -280,13 +279,13 @@ def return_equipment():
             if late_days < 0:
                 late_days = 0
 
-            fine = late_days * 10    # Rs.10 for each late day
+            fine = late_days * 10   
 
             row[7] = str(return_date)
             row[8] = "Returned"
             row[9] = str(fine)
 
-            # add the items back to stock
+            
             update_stock(row[3], int(row[4]))
 
             print("Equipment returned successfully!")
@@ -294,7 +293,6 @@ def return_equipment():
             print("Fine: Rs.", fine)
 
     if found == False:
-        # check if the id is there but status is not Issued
         exists = False
         for row in records[1:]:
             if row[0] == issue_id:
@@ -328,7 +326,7 @@ def lost_equipment():
             item = row[3]
             quantity = int(row[4])
 
-            # if item is not in fine list then fine is 100
+            
             if item in fine_rates:
                 rate = fine_rates[item]
             else:
